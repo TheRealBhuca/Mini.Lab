@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>MiniLab — Music Maker (Upgraded)</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="title">MiniLab — Music Maker (Upgraded)</div>
+      <div class="subtitle">White UI • Instruments • Piano • Per-track controls • Velocity • Export</div>
+    </header>
+
+    <main class="main">
+      <section class="controls">
+        <div class="row">
+          <button id="playBtn" class="btn">Play ▶</button>
+          <button id="stopBtn" class="btn">Stop ■</button>
+          <button id="recBtn" class="btn">Live Rec</button>
+          <button id="clearBtn" class="btn">Clear</button>
+          <button id="undoBtn" class="btn">Undo ↺</button>
+        </div>
+
+        <div class="row">
+          <label>Tempo <input id="tempo" type="range" min="60" max="200" value="120"><span id="tempoVal">120</span> BPM</label>
+          <label>Steps <select id="stepsSelect"><option>8</option><option selected>16</option><option>32</option></select></label>
+          <label>Swing <input id="swing" type="range" min="0" max="0.6" step="0.01" value="0"></label>
+        </div>
+
+        <div class="row">
+          <label>Master Vol <input id="masterVol" type="range" min="0" max="1" step="0.01" value="0.9"></label>
+          <label>Reverb <input id="reverbToggle" type="checkbox"> <input id="reverbAmount" type="range" min="0" max="1" step="0.01" value="0.22"></label>
+          <label>Export <button id="exportBtn" class="btn">Export WebM</button></label>
+        </div>
+
+        <div class="row small">
+          <button id="saveBtn" class="btn">Save Pattern</button>
+          <button id="loadBtn" class="btn">Load Pattern</button>
+          <button id="randomBtn" class="btn">Randomize</button>
+          <button id="addTrackBtn" class="btn">+ Track</button>
+        </div>
+
+        <div class="row small">
+          <div>Tip: click a step to toggle. Double-click step to set velocity. Use piano to play & record into the selected track.</div>
+        </div>
+      </section>
+
+      <section class="gridWrap">
+        <div class="gridHeader" id="gridHeader"></div>
+        <div id="grid" class="grid"></div>
+
+        <!-- piano keyboard below grid -->
+        <div class="keyboardWrap">
+          <div id="keyboard" class="keyboard"></div>
+          <div class="kbdControls">
+            <label>Record Mode <input id="liveRecordToggle" type="checkbox"></label>
+            <label>Quantize <input id="quantize" type="checkbox" checked></label>
+          </div>
+        </div>
+      </section>
+
+      <aside class="right">
+        <h3>Tracks</h3>
+        <div id="tracksList" class="tracksList"></div>
+
+        <hr/>
+        <h4>Selected track</h4>
+        <div id="trackProps" class="panelProps">Select a track to edit its properties</div>
+      </aside>
+    </main>
+
+    <footer class="foot">Built with WebAudio • Open in Chrome/Edge • Saved patterns are stored locally (localStorage).</footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
